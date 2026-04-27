@@ -1,6 +1,4 @@
-
-
-```md id="dgm004"
+```md
 # Diagrama de Estados
 
 ```mermaid
@@ -9,8 +7,8 @@ stateDiagram-v2
 [*] --> Criada
 
 Criada --> Respondida : Recebe resposta
-Respondida --> Popular : Recebe muitos votos
-Popular --> Encerrada : Encerramento manual
-Respondida --> Encerrada : Encerramento manual
+Respondida --> Popular : Muitos votos
+Popular --> Encerrada : Encerramento
+Respondida --> Encerrada : Encerramento
 
 Encerrada --> [*]

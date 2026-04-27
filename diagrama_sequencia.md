@@ -1,6 +1,4 @@
-
-```md id="dgm002"
-# Diagrama de Sequência
+# Diagrama de Sequencia
 
 ```mermaid
 sequenceDiagram
@@ -10,17 +8,17 @@ participant Frontend
 participant API
 participant Banco
 
-Usuario->>Frontend: Clica em votar (up/down)
-Frontend->>API: Envia requisição de voto
-API->>Banco: Verifica se já existe voto
-Banco-->>API: Retorna resultado
+Usuario ->> Frontend: votar
+Frontend ->> API: enviar voto
+API ->> Banco: verificar voto
+Banco -->> API: retorno
 
-alt Usuário já votou
-    API->>Banco: Remove voto anterior
+alt ja votou
+    API ->> Banco: remover voto
 end
 
-API->>Banco: Registra novo voto
-Banco-->>API: Confirma operação
+API ->> Banco: salvar voto
+Banco -->> API: ok
 
-API-->>Frontend: Retorna novo total de votos
-Frontend-->>Usuario: Atualiza interface
+API -->> Frontend: atualizar votos
+Frontend -->> Usuario: mostrar resultado
